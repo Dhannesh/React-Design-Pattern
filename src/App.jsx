@@ -1,4 +1,6 @@
+import UserProfile from "./day-01/messy-way/UserProfile";
+import "./App.css";
 const App = () => {
-  return <h1>React Design Pattern</h1>;
+  return <UserProfile userId={1} />;
 };
 export default App;
