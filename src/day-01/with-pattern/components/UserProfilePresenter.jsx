@@ -1,15 +1,40 @@
+import { useState } from "react";
 import ErrorMessage from "../common/ErrorMessage";
 import LoadingSpinner from "../common/LoadingSpinner";
 import PostList from "./PostList";
 import ProfileHeader from "./ProfileHeader";
 
-const UserProfilePresenter = ({ user, posts, loading, error, onRetry, onUpdateUser }) => {
-  const handleSaveProfile = async() =>{
-const result = await onUpdateUser(formData);
-if(result.success)
+const UserProfilePresenter = ({
+  user,
+  posts,
+  loading,
+  error,
+  onRetry,
+  onUpdateUser,
+}) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState({});
+  const handleCancelEdit = () => {
     setIsEditing(false);
-  }
-    if (loading) return <LoadingSpinner message="Loading user profile..." />;
+    if (user) {
+      setFormData({
+        name: user.name,
+        email: user.email,
+        bio: user.bio,
+      });
+    }
+  };
+  const handleInputChange = (field, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
+  const handleSaveProfile = async () => {
+    const result = await onUpdateUser(formData);
+    if (result.success) setIsEditing(false);
+  };
+  if (loading) return <LoadingSpinner message="Loading user profile..." />;
   if (error)
     return (
       <ErrorMessage
@@ -24,10 +49,10 @@ if(result.success)
         user={user}
         isEditing={isEditing}
         formData={formData}
-        onStartEdit={() => isEditing(true)}
+        onStartEdit={() => setIsEditing(true)}
         onSaveProfile={handleSaveProfile}
-        onInputChange={}
-        onCancelEdit={}
+        onInputChange={handleInputChange}
+        onCancelEdit={handleCancelEdit}
       />
       <PostList posts={posts} />
     </div>

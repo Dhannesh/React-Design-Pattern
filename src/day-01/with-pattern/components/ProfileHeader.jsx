@@ -27,24 +27,24 @@ const ProfileHeader = ({
         <div className="profile-form">
           <input
             type="text"
-            value={formData.name}
-            onChange={(e) => handleInputChange("name", e.target.value)}
+            value={user.name}
+            onChange={(e) => onInputChange("name", e.target.value)}
             placeholder="Name"
           />
           <input
             type="email"
-            value={formData.email}
-            onChange={(e) => handleInputChange("email", e.target.value)}
+            value={user.email}
+            onChange={(e) => onInputChange("email", e.target.value)}
             placeholder="Email"
           />
           <textarea
-            value={formData.bio}
-            onChange={(e) => handleInputChange("bio", e.target.value)}
+            value={user.bio}
+            onChange={(e) => onInputChange("bio", e.target.value)}
             placeholder="Bio"
           />
           <div className="form-actions">
-            <button onClick={() => setIsEditing(false)}>Cancel</button>
-            <button onClick={handleSaveProfile}>Save</button>
+            <button onClick={onCancelEdit}>Cancel</button>
+            <button onClick={onSaveProfile}>Save</button>
           </div>
         </div>
       )}
