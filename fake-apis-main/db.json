@@ -2,7 +2,7 @@
   "users": [
     {
       "name": "John Do",
-      "email": "john.doe@example.com",
+      "email": "john.de@example.com",
       "bio": "Full-stack developer passionate about React and Node.js. Love building scalable web applications and mentoring junior developers.",
       "id": "1"
     },
