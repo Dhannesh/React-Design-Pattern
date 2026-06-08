@@ -1,6 +1,6 @@
 import { useState } from "react";
-import ErrorMessage from "../common/ErrorMessage";
-import LoadingSpinner from "../common/LoadingSpinner";
+import ErrorMessage from "../../common/ErrorMessage";
+import LoadingSpinner from "../../common/LoadingSpinner";
 import PostList from "./PostList";
 import ProfileHeader from "./ProfileHeader";
 
@@ -50,9 +50,9 @@ const UserProfilePresenter = ({
         isEditing={isEditing}
         formData={formData}
         onStartEdit={() => setIsEditing(true)}
-        onSaveProfile={handleSaveProfile}
         onInputChange={handleInputChange}
         onCancelEdit={handleCancelEdit}
+        onSaveProfile={handleSaveProfile}
       />
       <PostList posts={posts} />
     </div>
