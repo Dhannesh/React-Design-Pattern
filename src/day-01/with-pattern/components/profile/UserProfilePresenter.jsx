@@ -1,8 +1,8 @@
 import { useState } from "react";
 import ErrorMessage from "../../common/ErrorMessage";
 import LoadingSpinner from "../../common/LoadingSpinner";
-import PostList from "./PostList";
-import ProfileHeader from "./ProfileHeader";
+import PostList from "../post/PostList";
+import ProfileHeader from "../profile/ProfileHeader";
 
 const UserProfilePresenter = ({
   user,
