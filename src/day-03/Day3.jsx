@@ -1,10 +1,13 @@
-import { useState } from "react";
+import "./day3.css";
+import Card from "./task/Card";
+import Task from "./task/Task";
+// import Modal from "./messy/Modal";
 import Modal from "./with-pattern/Modal";
 import AccordionDemo from "./with-pattern/accordion/AccordionDemo";
-
-// import Modal from "./messy/Modal";
-const App3 = () => {
-  //   return (
+import { useState } from "react";
+const Day3 = () => {
+  // return (
+  //   <div>
   //     <div className="flex flex-col items-center">
   //       <Modal
   //         title="Delete Account"
@@ -13,7 +16,8 @@ const App3 = () => {
   //         secondaryAction={<button>Cancel</button>}
   //       />
   //     </div>
-  //   );
+  //   </div>
+  // );
   const [isOpen, setIsOpen] = useState(false);
   const handleClose = () => {
     setIsOpen(false);
@@ -27,7 +31,7 @@ const App3 = () => {
   //       </Modal.Header>
   //       <Modal.Body>
   //         <p>This is modal body</p>
-  //         <AccordionDemo/>
+  //         <AccordionDemo />
   //       </Modal.Body>
   //       <Modal.Footer>
   //         <button onClick={handleClose}>Cancel</button>
@@ -37,6 +41,7 @@ const App3 = () => {
   //     </Modal>
   //   </div>
   // );
-  return <AccordionDemo />;
+  // return <AccordionDemo />;
+  return <Task />;
 };
-export default App3;
+export default Day3;
