@@ -28,126 +28,126 @@ const TabDemo = () => {
           ))}
         </div>
         <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <Tab>
-            <Tab.Item title="Overview">
-              <div>
-                <h2 className="mb-3 text-2xl font-bold">Overview</h2>
-                <p className="mb-4 text-gray-600">
-                  Welcome to our product dashboard. This section provides a
-                  quick summary of the application and its capabilities.
-                </p>
+          {activeTab === "overview" && (
+            <Tab>
+              <Tab.Item title="Overview">
+                <>
+                  <p className="mb-4 text-gray-600">
+                    Welcome to our product dashboard. This section provides a
+                    quick summary of the application and its capabilities.
+                  </p>
 
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-lg border p-4">
-                    <h3 className="font-semibold">Users</h3>
-                    <p className="mt-2 text-3xl font-bold">12,450</p>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">Users</h3>
+                      <p className="mt-2 text-3xl font-bold">12,450</p>
+                    </div>
+
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">Revenue</h3>
+                      <p className="mt-2 text-3xl font-bold">$28,900</p>
+                    </div>
+
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">Orders</h3>
+                      <p className="mt-2 text-3xl font-bold">3,284</p>
+                    </div>
                   </div>
+                </>
+              </Tab.Item>
+            </Tab>
+          )}
 
-                  <div className="rounded-lg border p-4">
-                    <h3 className="font-semibold">Revenue</h3>
-                    <p className="mt-2 text-3xl font-bold">$28,900</p>
-                  </div>
+          {activeTab === "features" && (
+            <Tab>
+              <Tab.Item title="Features">
+                <>
+                  <ul className="space-y-3">
+                    <li className="rounded-lg border p-4">
+                      🚀 Fast performance with optimized rendering.
+                    </li>
 
-                  <div className="rounded-lg border p-4">
-                    <h3 className="font-semibold">Orders</h3>
-                    <p className="mt-2 text-3xl font-bold">3,284</p>
-                  </div>
-                </div>
-              </div>
-            </Tab.Item>
-          </Tab>
-          {/* {activeTab === "overview" && (
-           
-          )} */}
-          <Tab>
-            <Tab.Item title="features">
-              <div>
-                <h2 className="mb-4 text-2xl font-bold">Features</h2>
+                    <li className="rounded-lg border p-4">
+                      🔒 Secure authentication and authorization.
+                    </li>
 
-                <ul className="space-y-3">
-                  <li className="rounded-lg border p-4">
-                    🚀 Fast performance with optimized rendering.
-                  </li>
+                    <li className="rounded-lg border p-4">
+                      📱 Fully responsive on desktop, tablet, and mobile.
+                    </li>
 
-                  <li className="rounded-lg border p-4">
-                    🔒 Secure authentication and authorization.
-                  </li>
-
-                  <li className="rounded-lg border p-4">
-                    📱 Fully responsive on desktop, tablet, and mobile.
-                  </li>
-
-                  <li className="rounded-lg border p-4">
-                    ⚡ Modern React + Tailwind CSS architecture.
-                  </li>
-                </ul>
-              </div>
-            </Tab.Item>
-          </Tab>
-          {/* {activeTab === "features" && (
-            
-          )} */}
+                    <li className="rounded-lg border p-4">
+                      ⚡ Modern React + Tailwind CSS architecture.
+                    </li>
+                  </ul>
+                </>
+              </Tab.Item>
+            </Tab>
+          )}
 
           {activeTab === "pricing" && (
-            <div>
-              <h2 className="mb-4 text-2xl font-bold">Pricing Plans</h2>
+            <Tab>
+              <Tab.Item title="Pricing Plans">
+                <>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div className="rounded-xl border p-6 text-center">
+                      <h3 className="text-xl font-bold">Starter</h3>
+                      <p className="my-4 text-4xl font-bold">$9</p>
+                      <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
+                        Choose Plan
+                      </button>
+                    </div>
 
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-xl border p-6 text-center">
-                  <h3 className="text-xl font-bold">Starter</h3>
-                  <p className="my-4 text-4xl font-bold">$9</p>
-                  <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
-                    Choose Plan
-                  </button>
-                </div>
+                    <div className="rounded-xl border-2 border-blue-600 p-6 text-center">
+                      <h3 className="text-xl font-bold">Pro</h3>
+                      <p className="my-4 text-4xl font-bold">$29</p>
+                      <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
+                        Choose Plan
+                      </button>
+                    </div>
 
-                <div className="rounded-xl border-2 border-blue-600 p-6 text-center">
-                  <h3 className="text-xl font-bold">Pro</h3>
-                  <p className="my-4 text-4xl font-bold">$29</p>
-                  <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
-                    Choose Plan
-                  </button>
-                </div>
-
-                <div className="rounded-xl border p-6 text-center">
-                  <h3 className="text-xl font-bold">Enterprise</h3>
-                  <p className="my-4 text-4xl font-bold">$99</p>
-                  <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
-                    Contact Sales
-                  </button>
-                </div>
-              </div>
-            </div>
+                    <div className="rounded-xl border p-6 text-center">
+                      <h3 className="text-xl font-bold">Enterprise</h3>
+                      <p className="my-4 text-4xl font-bold">$99</p>
+                      <button className="w-full rounded-lg bg-blue-600 py-2 text-white">
+                        Contact Sales
+                      </button>
+                    </div>
+                  </div>
+                </>
+              </Tab.Item>
+            </Tab>
           )}
 
           {activeTab === "reviews" && (
-            <div>
-              <h2 className="mb-4 text-2xl font-bold">Customer Reviews</h2>
+            <Tab>
+              <Tab.Item title="Customer Reviews">
+                <>
+                  <div className="space-y-4">
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">⭐⭐⭐⭐⭐ John Doe</h3>
+                      <p className="mt-2 text-gray-600">
+                        Excellent product. The interface is clean and very easy
+                        to use.
+                      </p>
+                    </div>
 
-              <div className="space-y-4">
-                <div className="rounded-lg border p-4">
-                  <h3 className="font-semibold">⭐⭐⭐⭐⭐ John Doe</h3>
-                  <p className="mt-2 text-gray-600">
-                    Excellent product. The interface is clean and very easy to
-                    use.
-                  </p>
-                </div>
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">⭐⭐⭐⭐ Sarah Smith</h3>
+                      <p className="mt-2 text-gray-600">
+                        Great experience overall. Highly recommended for teams.
+                      </p>
+                    </div>
 
-                <div className="rounded-lg border p-4">
-                  <h3 className="font-semibold">⭐⭐⭐⭐ Sarah Smith</h3>
-                  <p className="mt-2 text-gray-600">
-                    Great experience overall. Highly recommended for teams.
-                  </p>
-                </div>
-
-                <div className="rounded-lg border p-4">
-                  <h3 className="font-semibold">⭐⭐⭐⭐⭐ David Lee</h3>
-                  <p className="mt-2 text-gray-600">
-                    Fantastic support and modern design. Worth every penny.
-                  </p>
-                </div>
-              </div>
-            </div>
+                    <div className="rounded-lg border p-4">
+                      <h3 className="font-semibold">⭐⭐⭐⭐⭐ David Lee</h3>
+                      <p className="mt-2 text-gray-600">
+                        Fantastic support and modern design. Worth every penny.
+                      </p>
+                    </div>
+                  </div>
+                </>
+              </Tab.Item>
+            </Tab>
           )}
         </div>
       </div>
